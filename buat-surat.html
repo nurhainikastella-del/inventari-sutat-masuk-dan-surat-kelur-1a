@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Surat — Inventaris Surat</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app" id="app">
+    <div class="topbar">
+      <div class="topbar-brand">
+        <i class="ti ti-mail-fast"></i>
+        Inventaris Surat
+      </div>
+      <div class="topbar-user">
+        <div class="user-badge" id="userBadge">AD</div>
+        <div style="display:flex;flex-direction:column;line-height:1.25">
+          <span style="font-size:13px;color:var(--text-primary);font-weight:500" id="userLabel">admin</span>
+          <span style="font-size:11px;color:var(--text-muted)" id="userInstansiLabel">-</span>
+        </div>
+        <button class="btn-logout" onclick="doLogout()">
+          <i class="ti ti-logout" style="font-size:15px"></i> Keluar
+        </button>
+      </div>
+    </div>
+
+    <div class="main-layout">
+      <div class="sidebar">
+        <div class="nav-section">
+          <div class="nav-label">Menu Utama</div>
+            <a class="nav-item" href="dashboard.html">
+              <i class="ti ti-dashboard"></i> Dashboard
+            </a>
+            <a class="nav-item" href="surat-masuk.html">
+              <i class="ti ti-mail-down"></i> Surat Masuk
+            </a>
+            <a class="nav-item" href="surat-keluar.html">
+              <i class="ti ti-mail-up"></i> Surat Keluar
+            </a>
+            <a class="nav-item active" href="buat-surat.html">
+              <i class="ti ti-file-pencil"></i> Buat Surat
+            </a>
+            <a class="nav-item" href="pengiriman.html">
+              <i class="ti ti-send"></i> Pengiriman
+            </a>
+        </div>
+      </div>
+
+      <div class="content" id="mainContent"></div>
+    </div>
+
+      <div class="modal-bg hidden" id="modalForm">
+        <div class="modal-box">
+          <div class="modal-header">
+            <span class="modal-title" id="modalTitle">Tambah Surat</span>
+            <button class="btn-close" onclick="closeModal()"><i class="ti ti-x"></i></button>
+          </div>
+          <div class="modal-body" id="modalBody"></div>
+          <div class="modal-footer">
+            <button class="btn-sec" onclick="closeModal()">Batal</button>
+            <button class="btn-save" onclick="saveSurat()">Simpan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-bg hidden" id="modalDetail">
+        <div class="modal-box large-modal">
+          <div class="modal-header">
+            <span class="modal-title" id="detailTitle">Detail Surat</span>
+            <button class="btn-close" onclick="closeDetailModal()">
+              <i class="ti ti-x"></i>
+            </button>
+          </div>
+          <div class="modal-body" id="detailBody"></div>
+          <div class="modal-footer">
+            <button class="btn-sec" onclick="closeDetailModal()">Tutup</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-bg hidden" id="modalPengirimanStatus">
+        <div class="modal-box">
+          <div class="modal-header">
+            <span class="modal-title" id="pengirimanStatusTitle">Status Pengiriman</span>
+            <button class="btn-close" onclick="closePengirimanStatus()">
+              <i class="ti ti-x"></i>
+            </button>
+          </div>
+          <div class="modal-body" id="pengirimanStatusBody"></div>
+          <div class="modal-footer">
+            <button class="btn-sec" onclick="closePengirimanStatus()">Tutup</button>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/5.0.8/jspdf.plugin.autotable.min.js"></script>
+  <script src="script.js"></script>
+  <script>initBuatSuratPage();</script>
+</body>
+
+</html>

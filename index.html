@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventaris Surat</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .splash-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+    .splash-wrap i{font-size:48px;color:var(--fill-accent)}
+    .splash-wrap p{font-size:13px;color:var(--text-muted)}
+  </style>
+</head>
+
+<body>
+  <div class="splash-wrap">
+    <i class="ti ti-mail-fast"></i>
+    <p>Memuat Inventaris Surat...</p>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // index.html adalah pintu masuk aplikasi: langsung diarahkan
+    // ke dashboard kalau sudah login, atau ke halaman login kalau belum.
+    if (sessionStorage.getItem('inventarisCurrentUser')) {
+      window.location.href = 'dashboard.html';
+    } else {
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+
+</html>
